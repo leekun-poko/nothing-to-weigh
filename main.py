@@ -3,43 +3,47 @@
 # (or $MAKEFUN_OUTPUT_DIR/entry.txt outside the grader).
 # Pure Python stdlib, deterministic: no clock, no randomness, no network.
 #
-# The text is built stanza by stanza so the line breaks that slow the
-# reading down stay visible in the source, exactly as they are written
-# to the file. The judge's work in this contest is holding two texts at
-# once and letting one of them go; this page gives that reader one page
-# with no decision on it.
+# The judge's work in this contest is holding two texts at once and
+# letting one of them go. This page gives that reader one page with no
+# decision on it. The text is kept as separate stanzas, joined by blank
+# lines, so the pauses that slow the reading down stay visible here,
+# exactly as they land in the file.
 import os
 
-OPENING = (
-    "This page asks nothing of you.\n"
-    "\n"
-    "All day you have held two texts at once,\n"
-    "weighed them fairly,\n"
-    "and let one of them go.\n"
+STANZA_ONE = "\n".join(
+    [
+        "This page asks nothing of you.",
+        "",
+        "All day you have held two texts at once,",
+        "weighed them fairly,",
+        "and let one of them go.",
+    ]
 )
 
-MIDDLE = (
-    "\n"
-    "That is a kind thing to do.\n"
-    "It is also a tiring one.\n"
-    "\n"
-    "So here is a page with nothing to weigh.\n"
-    "No second page beside it.\n"
-    "No winner waiting on your word.\n"
+STANZA_TWO = "\n".join(
+    [
+        "That is a kind thing to do.",
+        "It is also a tiring one.",
+        "",
+        "So here is a page with nothing to weigh.",
+        "No second page beside it.",
+        "No winner waiting on your word.",
+    ]
 )
 
-ENDING = (
-    "\n"
-    "Only this, plainly:\n"
-    "thank you for the care you took with the ones you could not choose,\n"
-    "as much as with the ones you could.\n"
-    "\n"
-    "Stay here a moment.\n"
-    "The next pair can wait\n"
-    "until you are ready to turn the page."
+STANZA_THREE = "\n".join(
+    [
+        "Only this, plainly:",
+        "thank you for the care you took with the ones you could not choose,",
+        "as much as with the ones you could.",
+        "",
+        "Stay here a moment.",
+        "The next pair can wait",
+        "until you are ready to turn the page.",
+    ]
 )
 
-TEXT = OPENING + MIDDLE + ENDING
+TEXT = "\n\n".join([STANZA_ONE, STANZA_TWO, STANZA_THREE])
 
 
 def main() -> None:
